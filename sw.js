@@ -1,5 +1,5 @@
 // Groundwork offline support. The build stamp below changes with every app update.
-const CACHE='groundwork-93d457b66d';
+const CACHE='groundwork-c07cc7c7f7';
 const FILES=['./','index.html','manifest.json','icon-192.png','icon-512.png'];
 self.addEventListener('install',e=>e.waitUntil(caches.open(CACHE).then(c=>Promise.all(FILES.map(async f=>{const r=await fetch(f,{cache:'reload'});if(!r.ok)throw new Error(f);await c.put(f,r)})))));
 self.addEventListener('activate',e=>e.waitUntil(caches.keys().then(k=>Promise.all(k.filter(n=>n.startsWith('groundwork-')&&n!==CACHE).map(n=>caches.delete(n)))).then(()=>self.clients.claim())));
